@@ -6,6 +6,7 @@ use Fisharebest\Webtrees\I18N;
 use Fisharebest\Webtrees\Individual;
 use Fisharebest\Webtrees\Module\ModuleChartInterface;
 use Fisharebest\Webtrees\Tree;
+use Fisharebest\Webtrees\View;
 
 /**
  * @var ModuleChartInterface $module
@@ -29,6 +30,11 @@ $containerId = 'full-diagram-block-' . $block_id;
     <div class="full-diagram-chart"></div>
 </div>
 
+<?php View::pushunique('javascript') ?>
+<script src="<?= e($javascript_url) ?>"></script>
+<?php View::endpushunique() ?>
+
+<?php View::push('javascript') ?>
 <script>
 (function() {
     if (!window.fullDiagramI18n) {
@@ -71,4 +77,4 @@ $containerId = 'full-diagram-block-' . $block_id;
     }
 })();
 </script>
-<script src="<?= e($javascript_url) ?>"></script>
+<?php View::endpush() ?>
